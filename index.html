@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <title>اختبار الأسئلة</title>
+  </head>
+  <body>
+    <nav>
+      <div class="right">
+        <a href="index.html">الرئيسية</a>
+        <a href="results.html">النتائج</a>
+        <a href="resourses/CRUDS/crud.html">CRUDs</a>
+      </div>
+      <div class="left">
+        <img src="resourses/nusuqLogo.png" width="100rem" alt="" />
+      </div>
+    </nav>
+    <video autoplay muted loop class="bg-video">
+      <source src="resourses/bgVideo.mp4" />
+    </video>
+    <section class="title">
+      <h2>يا هلا والله ومرحبا في موقعنا</h2>
+      <h1><strong>ســـــؤال الـيـــــوم</strong></h1>
+      <p>
+        طريقة المسابقة انك تجاوب على 10 اسئلة وتشوف كم جاوبت صح وتحفظ درجتك!
+      </p>
+    </section>
+
+    <div id="quiz"></div>
+
+    <button id="nextBtn" disabled>التــالي</button>
+
+    <p id="progress"></p>
+
+    <div id="result"></div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

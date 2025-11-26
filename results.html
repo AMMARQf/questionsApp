@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <title>لوحة النتائج</title>
+  </head>
+  <body>
+    <nav>
+      <div class="right">
+        <a href="index.html">الرئيسية</a>
+        <a href="results.html">النتائج</a>
+        <a href="resourses/CRUDS/crud.html">CRUDs</a>
+      </div>
+      <div class="left">
+        <img src="resourses/nusuqLogo.png" width="100rem" alt="" />
+      </div>
+    </nav>
+    <video autoplay muted loop class="bg-video">
+      <source src="resourses/bgVideo.mp4" />
+    </video>
+    <h1 class="title">النتائج المحفوظة</h1>
+
+    <div id="items"></div>
+
+    <!-- JS script goes here .. -->
+
+    <script>
+      const $ = (sel) => document.querySelector(sel);
+
+      function formatNumericDate(d) {
+        const date = new Date(d);
+
+        const year = date.getFullYear();  
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        const hours = String(date.getHours()).padStart(2, "0");
+        const mins = String(date.getMinutes()).padStart(2, "0");
+
+        return `${day}/${month} <br> ${
+          hours > 12
+            ? hours - 12 + ":" + mins + " م"
+            : hours + ":" + mins + " ص"
+        }`;
+      }
+
+      const items = $("#items");
+
+      async function load() {
+        items.innerHTML = "";
+        const res = await fetch("/api/results");
+        const arr = await res.json();
+
+        if (!arr || arr.length === 0)
+          items.innerHTML = `<div class="noData">عفواً, لا يوجد بيانات حتى الآن!</div>`;
+
+        console.log(arr);
+        // console.log(JSON.stringify(arr, null, 2));
+
+        arr.forEach((r) => {
+          const div = document.createElement("div");
+          div.classList.add("item");
+
+          div.innerHTML = `
+            <div class="right">
+              <h3>${r.name}</h3>
+              <p>${r.score} من ${r.maxScore}</p>
+            </div>
+            <div class="left">
+              ${formatNumericDate(r.date)}
+            </div>
+          `;
+          items.appendChild(div);
+        });
+      }
+
+      load();
+    </script>
+  </body>
+</html>

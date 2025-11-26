@@ -1,0 +1,255 @@
+* {
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+@font-face {
+  font-family: "theYearOfHandcrafts";
+  src: url("../resourses/TheYearofHandicrafts-Bold.otf");
+}
+@font-face {
+  font-family: "jannat";
+  src: url("../resourses/a-jannat-lt.otf");
+}
+
+:root {
+  --font-color-main: #fff;
+  --font-color-second: #b6b6b6;
+  --font-color-third: #9e9e9e;
+  --font-color-fourth: #6d6d6d;
+  --bg-next: #22a2a7;
+  --font-size-main: 7rem;
+  --font-size-second: 2.5rem;
+  --font-size-third: 1.5rem;
+  --font-size-fourth: 1rem;
+  --bg-main: #1b1b1b;
+  --bg-second: #363636;
+  --jannat: "jannat";
+  --theYearOfHandcrafts: "theYearOfHandcrafts";
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-main);
+  color: var(--font-color-second);
+  font-family: var(--jannat);
+}
+
+a {
+  color: var(--font-color-main);
+}
+
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+nav {
+  position: fixed;
+  background-color: var(--bg-main);
+  width: 100%;
+  top: 0;
+  left: 0;
+  padding: 1rem 3rem;
+  border-bottom: 1px solid var(--bg-second);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav .right {
+  flex: 3;
+  display: flex;
+  gap: 4rem;
+  font-size: var(--font-size-third);
+}
+
+nav .left {
+  flex: 1;
+  display: flex;
+  justify-content: left;
+}
+
+.title,
+#quiz,
+#result,
+#progress {
+  padding: 0 4rem;
+  max-width: 1400px;
+  margin: auto;
+  text-align: center;
+}
+
+.title {
+  margin: 7rem auto 0;
+}
+
+.title h1 {
+  font-size: var(--font-size-main);
+  font-family: var(--theYearOfHandcrafts);
+  margin-bottom: 0;
+}
+.title p {
+  margin: 0;
+  font-size: var(--font-size-third);
+}
+
+.title h2 {
+  font-size: var(--font-size-second);
+}
+
+#progress {
+  max-width: 1400px;
+  padding: 0 10rem;
+}
+
+#quiz {
+  max-width: 1400px;
+}
+
+#quiz h3 {
+  font-size: var(--font-size-second);
+}
+
+#quiz .answers {
+  padding: 2rem 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+}
+
+#quiz .answers label input {
+  display: none;
+}
+
+#quiz .answers label {
+  cursor: pointer;
+  width: 20%;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-radius: 0.4rem;
+  border: solid 1px var(--bg-second);
+  transition: all ease 0.2s;
+}
+
+#quiz .answers label:hover {
+  background-color: var(--bg-second);
+}
+
+#quiz .answers label:has(input[type="radio"]:checked) {
+  background-color: var(--font-color-fourth);
+  color: var(--font-color-main);
+  border-radius: 8px;
+}
+
+#nextBtn,
+#result button {
+  display: block;
+  padding: 1rem 2rem;
+  margin: 3rem auto 1rem;
+  font-size: var(--font-size-third);
+  border-radius: 0.3rem;
+  border: none;
+}
+
+#nextBtn:disabled {
+  background-color: var(--bg-second);
+  color: var(--font-color-fourth);
+}
+
+#nextBtn:enabled {
+  color: var(--font-color-main);
+  background-color: var(--bg-next);
+}
+
+/* #result {
+    max-width: 1400px;
+} */
+#result {
+  padding: 0 10rem;
+  font-size: var(--font-size-third);
+}
+
+#result label input {
+  background-color: var(--bg-second);
+  border: none;
+  border-radius: 0.2rem;
+  color: var(--font-color-main);
+  font-size: var(--font-size-third);
+  font-family: var(--jannat);
+  padding: 0 1rem;
+}
+
+#result label input:focus {
+  outline: none;
+}
+
+#result button {
+  cursor: pointer;
+  font-family: var(--jannat);
+}
+
+/* =========================================
+            Second page style
+========================================= */
+
+#items {
+  width: 80%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+#items .item {
+  border: solid 1px var(--bg-second);
+  border-radius: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 0.5rem 1rem;
+  margin-top: 1rem;
+}
+
+#items .item:hover {
+  background-color: var(--bg-second);
+  transition: all ease 0.2s;
+}
+
+#items .item * {
+  margin: 0;
+}
+
+#items .item .right h3 {
+  font-size: var(--font-size-second);
+  color: var(--font-color-second);
+}
+
+#items .item .right p {
+  font-size: var(--font-size-fourth);
+  color: var(--font-color-third);
+}
+
+#items .item .left {
+  font-size: var(--font-size-fourth);
+  color: var(--font-color-fourth);
+  text-align: center;
+}
+
+#items .noData {
+  height: 30vh;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  font-size: var(--font-size-second);
+}
